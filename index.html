@@ -7,12 +7,12 @@
     <meta name="description" content="Kyedae Pro App - Moonlit Eldritch Edition">
     <title>Kyedae Pro - Moonlit Edition</title>
 
-    <!-- INLINE WEB APP MANIFEST -->
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Kyedae%20Pro%22,%22short_name%22:%22Kyedae%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22#070709%22,%22theme_color%22:%22#00a8ff%22,%22icons%22:[{%22src%22:%22data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192' viewBox='0 0 192 192'><rect width='192' height='192' fill='%23111218'/><text x='50%25' y='55%25' font-size='90' fill='%2300a8ff' font-family='sans-serif' text-anchor='middle' dominant-baseline='middle'>🌙</text></svg>%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22}]}">
+    <!-- INLINE WEB APP MANIFEST (FIXED SYNTAX ERROR) -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kyedae%20Pro%22%2C%22short_name%22%3A%22Kyedae%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%2300a8ff%22%7D">
 
     <style>
         /* ==========================================================================
-           1. CORE STYLE & THEME (Moonlit Gothic Aesthetic)
+           1. CORE STYLE & THEME (Moonlit Gothic Aesthetic - High Contrast)
            ========================================================================== */
         * {
             box-sizing: border-box;
@@ -24,7 +24,7 @@
 
         body {
             background-color: #070709;
-            color: #d1d5db;
+            color: #e5e7eb; /* Tingkat kontras dinaikkan */
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -56,7 +56,7 @@
             width: 100%;
             min-height: 48px;
             background-color: #111218;
-            border: 1px solid #222533;
+            border: 1px solid #374151; /* Border lebih kontras */
             border-radius: 12px;
             color: #ffffff;
             padding: 0 16px;
@@ -125,9 +125,9 @@
             box-shadow: 0 12px 40px rgba(0,0,0,0.8), 0 0 20px rgba(0, 168, 255, 0.1);
         }
         .login-card h2 { font-size: 24px; margin-bottom: 8px; font-weight: 700; letter-spacing: 1px; }
-        .login-card p { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+        .login-card p { font-size: 14px; color: #94a3b8; margin-bottom: 24px; } /* Warna kontras diperbaiki */
         .form-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; text-align: left; }
-        .form-group label { font-size: 13px; font-weight: 600; color: #9ca3af; margin-left: 4px; }
+        .form-group label { font-size: 13px; font-weight: 600; color: #d1d5db; margin-left: 4px; }
 
         /* ==========================================================================
            3. LOGO PEDANG DRAGABLE SYSTEM WITH MOON BACKGROUND
@@ -178,7 +178,7 @@
         .submenu-item { width: 100%; justify-content: flex-start; padding: 12px 16px; font-size: 14px; border-bottom: 1px solid #1f2335; }
 
         .tabs-bar { display: flex; background-color: #111218; border-bottom: 1px solid #1f2335; }
-        .tab-item { flex: 1; font-size: 14px; font-weight: 600; color: #6b7280; border-bottom: 3px solid transparent; }
+        .tab-item { flex: 1; font-size: 14px; font-weight: 600; color: #94a3b8; border-bottom: 3px solid transparent; } /* Warna kontras dinaikkan */
         .tab-item.active { color: #38bdf8; border-bottom-color: #38bdf8; }
 
         .drawer-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
@@ -189,26 +189,26 @@
         .drawer-link { width: 100%; justify-content: flex-start; padding: 12px; border-radius: 8px; font-size: 16px; }
 
         .content-container { padding: 16px; display: flex; flex-direction: column; gap: 16px; max-width: 500px; margin: 0 auto; width: 100%; }
-        .refresh-zone { text-align: center; padding: 8px; font-size: 13px; color: #6b7280; }
+        .refresh-zone { text-align: center; padding: 8px; font-size: 13px; color: #94a3b8; }
         .interactive-card { background: #111218; border-radius: 16px; padding: 20px; border: 1px solid #1f2335; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
         .interactive-card h2 { font-size: 18px; margin-bottom: 8px; color: #ffffff; border-left: 3px solid #38bdf8; padding-left: 8px; }
-        .interactive-card p { font-size: 14px; color: #9ca3af; line-height: 1.5; margin-bottom: 16px; }
+        .interactive-card p { font-size: 14px; color: #e5e7eb; line-height: 1.5; margin-bottom: 16px; }
 
         .search-wrapper { margin-bottom: 8px; position: relative; }
-        .search-wrapper span { position: absolute; right: 16px; top: 14px; color: #6b7280; pointer-events: none; }
+        .search-wrapper span { position: absolute; right: 16px; top: 14px; color: #94a3b8; pointer-events: none; }
         .search-result-item { display: flex; flex-direction: column; }
         .search-result-item.hidden-item { display: none !important; }
 
         .btn-block { width: 100%; border-radius: 10px; font-weight: 600; font-size: 15px; padding: 12px; letter-spacing: 0.5px; }
-        .btn-danger { background-color: #31151d; color: #f3f4f6; border: 1px solid #6b21a8; }
-        .btn-primary { background-color: #1e293b; color: #f3f4f6; border: 1px solid #38bdf8; }
+        .btn-danger { background-color: #4c1d95; color: #ffffff; border: 1px solid #6b21a8; } /* Kontras tombol bahaya diperkuat */
+        .btn-primary { background-color: #1e293b; color: #ffffff; border: 1px solid #38bdf8; }
         .undo-toast { display: none; background-color: #111218; border: 1px solid #6b21a8; padding: 12px; border-radius: 10px; justify-content: space-between; align-items: center; margin-top: 12px; }
         .undo-btn { color: #38bdf8; font-weight: 700; min-height: auto; min-width: auto; padding: 4px 8px; }
 
         /* Bottom Nav Fix */
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 76px; background-color: #111218 !important; border-top: 1px solid #1f2335; display: flex; justify-content: space-around; align-items: center; z-index: 99999 !important; box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.8); padding-bottom: env(safe-area-inset-bottom); display: none; }
         body.logged-in .bottom-nav { display: flex; }
-        .nav-item { flex-direction: column; color: #6b7280; font-size: 11px; font-weight: 500; flex: 1; height: 100%; }
+        .nav-item { flex-direction: column; color: #94a3b8; font-size: 11px; font-weight: 500; flex: 1; height: 100%; } /* Warna dasar nav item disesuaikan */
         .nav-item.active { color: #38bdf8; font-weight: 700; }
         .nav-icon { font-size: 20px; margin-bottom: 2px; pointer-events: none; }
         .nav-item span { pointer-events: none; }
@@ -257,7 +257,7 @@
                 <div class="submenu-container">
                     <button id="submenuBtn" aria-label="Menu Opsi Atas" style="font-size: 20px;">⋮</button>
                     <div class="submenu-dropdown" id="submenuDropdown">
-                        <button class="submenu-item" onclick="alert('Kyedae Lunar Edition v7.0')">ℹ️ Rahasia Fase Bulan</button>
+                        <button class="submenu-item" onclick="alert('Kyedae Lunar Edition v7.5')">ℹ️ Rahasia Fase Bulan</button>
                     </div>
                 </div>
             </div>
@@ -276,7 +276,6 @@
         <!-- HALAMAN 1: HOME -->
         <div id="page-home" class="app-page active-page">
             <div class="logo-container" id="logoContainer">
-                <!-- LOGO BULAN SABIT DAN PEDANG -->
                 <div class="draggable-logo logo-spinning" id="dragLogo">
                     <span>🌙</span>
                 </div>
@@ -313,9 +312,10 @@
             </div>
         </div>
 
-        <!-- HALAMAN 2: JELAJAH (MOON ARCHIVE SEARCH ENGINE) -->
+        <!-- HALAMAN 2: JELAJAH -->
         <div id="page-explore" class="app-page">
             <div class="search-wrapper">
+                <label for="searchBar" class="visually-hidden" style="display:none;">Cari arsip</label>
                 <input type="text" id="searchBar" placeholder="Cari Fase, Senjata Perak, atau Bos Monster...">
                 <span>🔍</span>
             </div>
@@ -351,18 +351,18 @@
 
     </main>
 
-    <!-- BOTTOM MENU NAVIGASI -->
+    <!-- BOTTOM MENU NAVIGASI (FIXED ARIA LABELS) -->
     <nav class="bottom-nav" aria-label="Navigasi Utama Bawah">
-        <button class="nav-item active page-trigger" data-page="home" aria-label="Beranda">
-            <span class="nav-icon">🌙</span>
+        <button class="nav-item active page-trigger" data-page="home" aria-label="Beranda Utama">
+            <span class="nav-icon" aria-hidden="true">🌙</span>
             <span>Moonlit Home</span>
         </button>
-        <button class="nav-item page-trigger" data-page="explore" aria-label="Jelajah">
-            <span class="nav-icon">📖</span>
+        <button class="nav-item page-trigger" data-page="explore" aria-label="Arsip Kosmis">
+            <span class="nav-icon" aria-hidden="true">📖</span>
             <span>Arsip Astral</span>
         </button>
-        <button class="nav-item page-trigger" data-page="profile" aria-label="Profil">
-            <span class="nav-icon">💎</span>
+        <button class="nav-item page-trigger" data-page="profile" aria-label="Status Karakter">
+            <span class="nav-icon" aria-hidden="true">💎</span>
             <span>Status</span>
         </button>
     </nav>
@@ -403,7 +403,6 @@
             });
         };
 
-        // AUTHENTICATION SYSTEM
         const handleLoginSubmit = () => {
             const inputtedName = usernameInput.value.trim() || "Chosen Hunter";
             document.querySelectorAll('.profile-name-placeholder').forEach(el => el.innerText = inputtedName);
@@ -428,7 +427,6 @@
         bindTrigger(document.getElementById('submitLoginBtn'), () => handleLoginSubmit());
         bindTrigger(logoutBtn, () => handleLogout());
 
-        // SEARCH ENGINE FUNCTION
         searchBar.addEventListener('input', function() {
             const keyword = this.value.toLowerCase().trim();
             document.querySelectorAll('.search-result-item').forEach(article => {
@@ -442,7 +440,6 @@
             });
         });
 
-        // ROUTING SPA MULTI PAGES
         const switchPage = (pageId) => {
             document.querySelectorAll('.app-page').forEach(page => page.classList.remove('active-page'));
             document.querySelectorAll('.page-trigger').forEach(btn => btn.classList.remove('active'));
@@ -472,7 +469,6 @@
             bindTrigger(button, function() { switchPage(this.dataset.page); });
         });
 
-        // TABS INTERACTION CONTROL
         document.querySelectorAll('.tab-item').forEach(tabButton => {
             bindTrigger(tabButton, function() {
                 document.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
@@ -489,7 +485,6 @@
             });
         });
 
-        // LUNAR LOGO DRAG CONTROLLER
         const dragLogo = document.getElementById('dragLogo');
         const logoContainer = document.getElementById('logoContainer');
         let isDragging = false;
@@ -534,7 +529,6 @@
         window.addEventListener('mousemove', moveDrag);
         window.addEventListener('mouseup', stopDrag);
 
-        // GENERAL INTERACTION
         bindTrigger(burgerBtn, () => drawerOverlay.classList.add('open'));
         bindTrigger(closeDrawerBtn, () => drawerOverlay.classList.remove('open'));
         bindTrigger(submenuBtn, () => submenuDropdown.classList.toggle('show'));
